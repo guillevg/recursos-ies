@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ecuaciones con la balanza</title>
+<title>Ecuaciones paso a paso</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.bunny.net">
 <link rel="stylesheet" href="https://fonts.bunny.net/css?family=figtree:400,600,800&display=swap">
@@ -39,19 +39,34 @@
   .total.fuerte { font-weight: 700; }
   .ec { font-size: 24px; fill: var(--tinta); font-variant-numeric: tabular-nums; }
   .ec-nota { font-size: 15px; fill: var(--suave); }
+
+  /* Resolver: la ecuación de cada paso, con el «=» en columna y, entre dos
+     filas, lo que se hace en los dos lados. */
+  .vertical { display: grid; grid-template-columns: 1fr auto auto auto 1fr; justify-content: center; align-items: center;
+              column-gap: 0.5rem; row-gap: 0.15rem; font-size: 1.7rem; padding: 0.6rem 0; font-variant-numeric: tabular-nums; }
+  .vertical .izq { text-align: right; }
+  .vertical .op { color: var(--suave); font-size: 0.8em; white-space: nowrap; }
+  .vertical .op.i { text-align: right; padding-right: 0.8rem; }
+  .vertical .op.d { text-align: left; padding-left: 0.8rem; }
+  .vertical .final { color: var(--acento); font-weight: 700; }
+  .vertical .comprobar { grid-column: 1 / -1; text-align: center; font-size: 0.75em; color: var(--suave); margin-top: 0.6rem; }
+  .vertical > span { white-space: nowrap; }
+  body.proyectando .vertical { font-size: 2.6rem; }
+  @media (max-width: 640px) { .vertical { font-size: 1.2rem; column-gap: 0.25rem; } }
 </style>
 <link rel="stylesheet" href="../herramientas.css">
 <script>if (window.top !== window.self) document.documentElement.classList.add("en-modal", ...(location.hash.includes("=") ? ["con-datos"] : []));</script>
 </head>
 <body>
 <header>
-  <h1>Ecuaciones con la balanza</h1>
+  <h1>Ecuaciones paso a paso</h1>
   <a href="../">← Volver al repaso</a>
 </header>
 
 <nav class="modos" role="tablist" aria-label="Tipo de problema">
   <button type="button" role="tab" data-modo="balanza">La balanza</button>
   <button type="button" role="tab" data-modo="barras">Diagrama de barras con incógnita</button>
+  <button type="button" role="tab" data-modo="resolver">Resolver como en clase</button>
 </nav>
 
 <form class="entrada" id="entrada" autocomplete="off">
@@ -68,6 +83,9 @@
     <input id="rn1" type="text" size="9" aria-label="Nombre de la primera cantidad"> y
     <input id="rk" class="corto" type="number" min="0" max="9999" step="any" aria-label="Cuánto más"> más; en total,
     <input id="rt" type="number" min="1" max="99999" step="any" aria-label="Total">
+  </span>
+  <span data-para="resolver">
+    <input id="re" type="text" size="22" aria-label="Ecuación" placeholder="3(x − 2) = 12">
   </span>
   <button type="submit" class="principal">Empezar</button>
   <div class="ejemplos" id="ejemplos"></div>
@@ -87,7 +105,7 @@
   <button type="button" id="siguiente" class="principal">Siguiente →</button>
   <button type="button" id="ver-ecuacion" aria-pressed="false" title="Mostrar u ocultar la ecuación de cada paso (tecla E)">Mostrar la ecuación</button>
 </div>
-<p class="ayuda">También con las flechas ← → del teclado; la tecla E muestra u oculta la ecuación. Hasta 6 cajas y 20 pesas por platillo.</p>
+<p class="ayuda">También con las flechas ← → del teclado; la tecla E muestra u oculta la ecuación. Hasta 6 cajas y 20 pesas por platillo. Al resolver como en clase: 3x, x/3, 2(x − 1) y números negativos.</p>
 
 <script src="pasos.js"></script>
 <script src="ecuaciones.js"></script>
@@ -136,6 +154,7 @@ function lienzoConEcuacion(alto, lineas) {
 // ---------------------------------------------------------------- balanza
 const YP = 130;   // altura de los platillos
 function dibujarBalanza(r) {
+  document.getElementById("ver-ecuacion").hidden = false;
   const { a, b, c, d, x, cajas, pesas, lado, k, m, entera, peso } = r;
   // Pasos: (marcar y quitar cajas) (marcar y quitar pesas) (repartir, una caja) comprobación.
   let s = 0;
@@ -226,6 +245,7 @@ function dibujarBalanza(r) {
 
 // ------------------------------------------------------- barras con incógnita
 function dibujarBarras(r, datos) {
+  document.getElementById("ver-ecuacion").hidden = false;
   const { m, k, total, x, trozos, iguales, segunda } = r;
   const n1 = datos.n1 || "Primera", n2 = datos.n2 || "Segunda";
   const sT = 1, sK = k > 0 ? 2 : 0, sV = k > 0 ? 3 : 2, sF = sV + 1;
@@ -283,6 +303,101 @@ function dibujarBarras(r, datos) {
   return pasos;
 }
 
+// ------------------------------------------------ resolver como en clase
+// Números y términos en HTML: el menos es «−» y las fracciones, de verdad.
+const Qv = q => q.n / q.d;
+const numQ = (q, conSigno = true) => {
+  const n = Math.abs(q.n), cuerpo = q.d === 1 ? String(n) : Pasos.frac(n, q.d);
+  return (conSigno && q.n < 0 ? "−" : "") + cuerpo;
+};
+// Un término sin signo: 3x, x, x/3, 2/3…
+function sinSigno(t) {
+  const n = Math.abs(t.c.n), d = t.c.d;
+  if (!t.x) return numQ(t.c, false);
+  const arriba = n === 1 ? "x" : `${n}x`;
+  return d === 1 ? arriba : Pasos.frac(arriba, d);
+}
+// Un lado entero, con los signos entre términos.
+function ladoHTML(lado) {
+  return lado.map((p, i) => {
+    const neg = p.dentro ? p.k < 0 : p.c.n < 0;
+    const cuerpo = p.dentro ? `${Math.abs(p.k) === 1 ? "" : Math.abs(p.k)}(${ladoHTML(p.dentro)})` : sinSigno(p);
+    return (i === 0 ? (neg ? "−" : "") : (neg ? " − " : " + ")) + cuerpo;
+  }).join("");
+}
+const terminoConSigno = t => (t.c.n < 0 ? "− " : "+ ") + sinSigno(t);
+function opHTML(op) {
+  if (!op) return "";
+  if (op.mult) return `· ${op.mult}`;
+  if (op.div) return `: ${op.div < 0 ? `(−${-op.div})` : op.div}`;
+  return terminoConSigno(op);
+}
+// El valor de x dentro de una cuenta: entre paréntesis si es negativo o fracción.
+const enCuenta = x => x.n < 0 || x.d > 1 ? `(${numQ(x)})` : numQ(x);
+function sustituir(lado, x) {
+  return lado.map((p, i) => {
+    let cuerpo, neg;
+    if (p.dentro) { neg = p.k < 0; cuerpo = `${Math.abs(p.k) === 1 ? "" : Math.abs(p.k) + " · "}(${sustituir(p.dentro, x)})`; }
+    else {
+      neg = p.c.n < 0;
+      const n = Math.abs(p.c.n), d = p.c.d;
+      if (!p.x) cuerpo = numQ(p.c, false);
+      else {
+        const arriba = n === 1 ? enCuenta(x) : `${n} · ${enCuenta(x)}`;
+        cuerpo = d === 1 ? arriba : Pasos.frac(arriba, d);
+      }
+    }
+    return (i === 0 ? (neg ? "−" : "") : (neg ? " − " : " + ")) + cuerpo;
+  }).join("");
+}
+
+// Un lado de la comprobación: la cuenta con la x cambiada, y lo que da (si no tiene x, solo el número).
+const cuenta = (lado, x, v) => lado.some(p => p.x || p.dentro) || lado.length > 1 ? `${sustituir(lado, x)} = ${numQ(v)}` : numQ(v);
+
+function dibujarResolver(r) {
+  document.getElementById("ver-ecuacion").hidden = true;
+  const { filas, x, izq, der, vIzq, vDer } = r;
+  const n = filas.length, sC = n;
+  let html = `<span></span><span class="izq">${ladoHTML(filas[0].izq)}</span><span>=</span><span>${ladoHTML(filas[0].der)}</span><span></span>`;
+  filas.slice(1).forEach((f, i) => {
+    const k = i + 1, op = opHTML(f.op), ultima = k === n - 1;
+    html += op ? `<span class="op i ver${k}">${op} ↓</span><span class="ver${k}"></span><span class="ver${k}"></span><span class="ver${k}"></span><span class="op d ver${k}">↓ ${op}</span>`
+               : `<span class="ver${k}"></span><span class="ver${k}"></span><span class="ver${k}"></span><span class="ver${k}"></span><span class="ver${k}"></span>`;
+    html += `<span class="ver${k}"></span><span class="izq ver${k} ${ultima ? "final" : ""}">${ladoHTML(f.izq)}</span><span class="ver${k}">=</span><span class="ver${k} ${ultima ? "final" : ""}">${ladoHTML(f.der)}</span><span class="ver${k}"></span>`;
+  });
+  html += `<p class="comprobar ver${sC}">Comprobación: ${cuenta(izq, x, vIzq)} &nbsp;y&nbsp; ${cuenta(der, x, vDer)} ✓</p>`;
+  const escena = document.getElementById("escena");
+  escena.className = "escena";
+  escena.innerHTML = `<div class="vertical">${html}</div>`;
+
+  const X = q => sinSigno({ c: q, x: true }), T = q => `<b>${X(q)}</b>`;
+  const pasos = [["La ecuación", `<p>Queremos dejar la <b>x</b> sola en un lado. Lo que hagamos en un lado lo hacemos también en el otro: así la igualdad se mantiene, como una balanza equilibrada.</p>`]];
+  for (const f of filas.slice(1)) {
+    if (f.tipo === "parentesis") {
+      const cuentas = izq.concat(der).filter(p => p.dentro && p.k !== 1).flatMap(p => p.dentro.map(t => {
+        const prod = { c: Ecuaciones.Q(p.k * t.c.n, t.c.d), x: t.x };
+        return `${p.k < 0 ? `(−${-p.k})` : p.k} · ${t.c.n < 0 ? `(${"−" + sinSigno(t)})` : sinSigno(t)} = ${prod.c.n < 0 ? "−" : ""}${sinSigno(prod)}`;
+      }));
+      pasos.push(["Quitamos el paréntesis", cuentas.length
+        ? `<p>El número de fuera multiplica a <b>cada</b> término de dentro: ${cuentas.join("; ")}.</p>`
+        : `<p>Delante del paréntesis no hay ningún número (hay un +): se quita y lo de dentro se queda igual.</p>`]);
+    } else if (f.tipo === "juntar") pasos.push(["Juntamos", `<p>En cada lado, juntamos las x con las x y los números con los números.</p>`]);
+    else if (f.tipo === "xs") pasos.push(["Las x a un lado", Qv(f.quita) > 0
+      ? `<p>Hay x en los dos lados. Restamos ${T(f.quita)} en los dos lados (el lado con menos x se queda sin ninguna), y las x quedan solo en un lado.</p>`
+      : `<p>Hay x en los dos lados, y en uno están restando (−${X(f.quita)}). Sumamos ${T(f.quita)} en los dos lados: las x quedan solo en el otro lado, y en positivo.</p>`]);
+    else if (f.tipo === "negativas") pasos.push(["La x en positivo", `<p>La x está restando (−${X(f.quita)}). Sumamos ${T(f.quita)} en los dos lados: la x pasa al otro lado, en positivo.</p>`]);
+    else if (f.tipo === "numero") pasos.push(["Quitamos el número", Qv(f.quita) > 0
+      ? `<p>Junto a las x hay un <b>+ ${numQ(f.quita)}</b>. Para quitarlo, restamos ${numQ(f.quita)} en los dos lados.</p>`
+      : `<p>Junto a las x hay un <b>− ${numQ(f.quita, false)}</b>. Para quitarlo, sumamos ${numQ(f.quita, false)} en los dos lados.</p>`]);
+    else if (f.tipo === "multiplicar") pasos.push(["Multiplicamos", `<p>${sinSigno({ c: f.a, x: true })} es ${f.a.n === 1 ? "x" : f.a.n + "x"} dividido entre ${f.k}: para deshacerlo, multiplicamos los dos lados por ${f.k}.</p>`]);
+    else if (f.tipo === "dividir") pasos.push(["Dividimos", `<p>${f.k}x es ${f.k} veces x: para dejar una sola x, dividimos los dos lados entre ${f.k}.${r.entera ? "" : " La división no es exacta: la solución es una fracción."}</p>`]);
+    else if (f.tipo === "reves") pasos.push(["Al revés", `<p>${numQ(x)} = x dice lo mismo que x = ${numQ(x)}: lo leemos al revés.</p>`]);
+  }
+  pasos.push(["Comprobación", `<p>La solución es <b>x = ${numQ(x)}</b>. La comprobamos: cambiamos la x por ${numQ(x)} en la ecuación del principio y los dos lados tienen que dar lo mismo.</p>
+    <p>Izquierda: ${cuenta(izq, x, vIzq)}. Derecha: ${cuenta(der, x, vDer)}. Dan lo mismo ✓</p>`]);
+  return pasos;
+}
+
 let ultimosNombres = {};
 const elegirModo = Pasos.montar({
   balanza: { campos: { a: "ba", b: "bb", c: "bc", d: "bd" }, calcular: Ecuaciones.calcular.balanza, dibujar: dibujarBalanza,
@@ -291,6 +406,8 @@ const elegirModo = Pasos.montar({
             calcular: datos => { ultimosNombres = datos; return Ecuaciones.calcular.barras(datos); },
             dibujar: r => dibujarBarras(r, ultimosNombres),
             ejemplos: Ecuaciones.EJEMPLOS.barras, azar: () => Ecuaciones.azar("barras") },
+  resolver: { campos: { ecuacion: "re" }, calcular: Ecuaciones.calcular.resolver, dibujar: dibujarResolver,
+              ejemplos: Ecuaciones.EJEMPLOS.resolver, azar: () => Ecuaciones.azar("resolver") },
 }, "balanza");
 </script>
 </body>

@@ -127,7 +127,18 @@ const CUADERNILLO = {
          "solucion": "$5/8$",
          "pasos": [
           "Octavos con octavos: $3 + 2 = 5$ octavos."
-         ]
+         ],
+         "ver": {
+          "pagina": "fracciones.html",
+          "modo": null,
+          "datos": {
+           "a": 3,
+           "b": 8,
+           "op": "+",
+           "c": 2,
+           "d": 8
+          }
+         }
         },
         {
          "q": "$9/10 - 3/10$",
@@ -135,14 +146,36 @@ const CUADERNILLO = {
          "pasos": [
           "$9 - 3 = 6$ décimos: $6/10$.",
           "Simplifico entre $2$: $3/5$."
-         ]
+         ],
+         "ver": {
+          "pagina": "fracciones.html",
+          "modo": null,
+          "datos": {
+           "a": 9,
+           "b": 10,
+           "op": "-",
+           "c": 3,
+           "d": 10
+          }
+         }
         },
         {
          "q": "$4/11 + 5/11$",
          "solucion": "$9/11$",
          "pasos": [
           "$4 + 5 = 9$ onceavos."
-         ]
+         ],
+         "ver": {
+          "pagina": "fracciones.html",
+          "modo": null,
+          "datos": {
+           "a": 4,
+           "b": 11,
+           "op": "+",
+           "c": 5,
+           "d": 11
+          }
+         }
         }
        ]
       },
@@ -220,7 +253,18 @@ const CUADERNILLO = {
          "pasos": [
           "$1 = 5/5$",
           "$5/5 - 2/5 = 3/5$"
-         ]
+         ],
+         "ver": {
+          "pagina": "fracciones.html",
+          "modo": null,
+          "datos": {
+           "a": 1,
+           "b": 1,
+           "op": "-",
+           "c": 2,
+           "d": 5
+          }
+         }
         },
         {
          "q": "$3 + 1/2$",
@@ -271,7 +315,18 @@ const CUADERNILLO = {
        "pasos": [
         "La pizza entera es $1 = 8/8$.",
         "$8/8 - 5/8 = 3/8$"
-       ]
+       ],
+       "ver": {
+        "pagina": "fracciones.html",
+        "modo": null,
+        "datos": {
+         "a": 1,
+         "b": 1,
+         "op": "-",
+         "c": 5,
+         "d": 8
+        }
+       }
       },
       {
        "pide": "Marta dice que entre los dos se comen $4/12$, porque $1 + 3 = 4$ y $4 + 8 = 12$. Explica por qué no puede ser.",
@@ -483,7 +538,16 @@ const CUADERNILLO = {
        "pasos": [
         "$80 : 4 = 20$~€ las zapatillas.",
         "Le quedan $80 - 20 = 60$~€."
-       ]
+       ],
+       "ver": {
+        "pagina": "barras.html",
+        "modo": "cantidad",
+        "datos": {
+         "a": 1,
+         "b": 4,
+         "total": 80
+        }
+       }
       },
       {
        "pide": "¿Cuánto gasta en ropa? ¿Cuánto le queda al final?",
@@ -510,7 +574,18 @@ const CUADERNILLO = {
        "pasos": [
         "Los $2/3$ se calculan sobre $60$, no sobre $80$, así que no se pueden sumar a $1/4$ sin más.",
         "En total ha gastado $20 + 40 = 60$~€, que son $3/4$ de $80$, no $11/12$."
-       ]
+       ],
+       "ver": {
+        "pagina": "barras.html",
+        "modo": "quedan",
+        "datos": {
+         "a": 1,
+         "b": 4,
+         "c": 2,
+         "d": 3,
+         "total": 80
+        }
+       }
       }
      ]
     }
@@ -625,7 +700,17 @@ const CUADERNILLO = {
          "solucion": "$6/35$",
          "pasos": [
           "$2 dot 3 = 6$ y $5 dot 7 = 35$."
-         ]
+         ],
+         "ver": {
+          "pagina": "producto.html",
+          "modo": "deUna",
+          "datos": {
+           "a": 2,
+           "b": 5,
+           "c": 3,
+           "d": 7
+          }
+         }
         },
         {
          "q": "$4 dot 2/9$",
@@ -640,7 +725,17 @@ const CUADERNILLO = {
          "pasos": [
           "$5 dot 3 = 15$ y $6 dot 10 = 60$: $15/60$.",
           "Simplifico entre $15$: $1/4$."
-         ]
+         ],
+         "ver": {
+          "pagina": "producto.html",
+          "modo": "deUna",
+          "datos": {
+           "a": 5,
+           "b": 6,
+           "c": 3,
+           "d": 10
+          }
+         }
         }
        ]
       },
@@ -653,7 +748,17 @@ const CUADERNILLO = {
          "pasos": [
           "En cruz: arriba $4 dot 3 = 12$, abajo $5 dot 2 = 10$: $12/10$.",
           "Simplifico entre $2$: $6/5$."
-         ]
+         ],
+         "ver": {
+          "pagina": "producto.html",
+          "modo": "caben",
+          "datos": {
+           "a": 4,
+           "b": 5,
+           "c": 2,
+           "d": 3
+          }
+         }
         },
         {
          "q": "$6 : 2/3$",
@@ -679,7 +784,17 @@ const CUADERNILLO = {
          "pasos": [
           "En cruz: $(7 dot 4)/(8 dot 7) = 28/56$.",
           "Simplifico entre $28$: $1/2$."
-         ]
+         ],
+         "ver": {
+          "pagina": "producto.html",
+          "modo": "caben",
+          "datos": {
+           "a": 7,
+           "b": 8,
+           "c": 7,
+           "d": 4
+          }
+         }
         }
        ]
       },
@@ -1333,14 +1448,30 @@ const CUADERNILLO = {
          "solucion": "610~000",
          "pasos": [
           "Muevo la coma $5$ lugares a la derecha y relleno con ceros."
-         ]
+         ],
+         "ver": {
+          "pagina": "notacion.html",
+          "modo": "desdeCientifica",
+          "datos": {
+           "mantisa": "6,1",
+           "exponente": 5
+          }
+         }
         },
         {
          "q": "$2 dot 10^(-3)$",
          "solucion": "0,002",
          "pasos": [
           "Exponente negativo: muevo la coma $3$ lugares a la izquierda."
-         ]
+         ],
+         "ver": {
+          "pagina": "notacion.html",
+          "modo": "desdeCientifica",
+          "datos": {
+           "mantisa": "2",
+           "exponente": -3
+          }
+         }
         }
        ]
       },
@@ -1525,7 +1656,16 @@ const CUADERNILLO = {
          "pasos": [
           "$0,2$ son $2$ décimos: $2/10 = 1/5$.",
           "$0,2 dot 100 = 20 %$"
-         ]
+         ],
+         "ver": {
+          "pagina": "porcentajes.html",
+          "modo": "formas",
+          "datos": {
+           "n": 1,
+           "d": 5,
+           "desde": "fraccion"
+          }
+         }
         },
         {
          "q": "$35 %$",
@@ -1710,7 +1850,15 @@ const CUADERNILLO = {
         "$50 %$ de $30$ es la mitad de $30$: $15$.",
         "$30 %$ de $50$: el $10 %$ es $5$, y el $30 %$, $15$.",
         "En los dos casos se multiplica $30 dot 50$ y se divide entre $100$."
-       ]
+       ],
+       "ver": {
+        "pagina": "porcentajes.html",
+        "modo": "de",
+        "datos": {
+         "p": 50,
+         "total": 30
+        }
+       }
       }
      ]
     }
@@ -1877,7 +2025,18 @@ const CUADERNILLO = {
        "pasos": [
         "$15 + 25 = 40$~€.",
         "$60 : 40 = 1,50$~€ por cada euro."
-       ]
+       ],
+       "ver": {
+        "pagina": "proporcion.html",
+        "modo": "reparto",
+        "datos": {
+         "p1": 15,
+         "p2": 25,
+         "p3": 0,
+         "total": 60,
+         "nombres": "Iris, Pablo"
+        }
+       }
       },
       {
        "pide": "¿Cuánto le toca a cada uno?",
@@ -1904,7 +2063,18 @@ const CUADERNILLO = {
        "pasos": [
         "$22,50 + 37,50 = 60$~€ ✓",
         "Pablo puso más que Iris, así que le corresponde más: cada uno recibe $1,50$~€ por cada euro que puso."
-       ]
+       ],
+       "ver": {
+        "pagina": "proporcion.html",
+        "modo": "reparto",
+        "datos": {
+         "p1": 15,
+         "p2": 25,
+         "p3": 0,
+         "total": 60,
+         "nombres": "Iris, Pablo"
+        }
+       }
       }
      ]
     }
@@ -2276,28 +2446,64 @@ const CUADERNILLO = {
          "solucion": "$0,7$",
          "pasos": [
           "Queda el $70 %$."
-         ]
+         ],
+         "ver": {
+          "pagina": "porcentajes.html",
+          "modo": "variacion",
+          "datos": {
+           "total": 100,
+           "p": 30,
+           "sentido": "baja"
+          }
+         }
         },
         {
          "q": "Sube un $5 %$",
          "solucion": "$1,05$",
          "pasos": [
           "Queda el $105 %$."
-         ]
+         ],
+         "ver": {
+          "pagina": "porcentajes.html",
+          "modo": "variacion",
+          "datos": {
+           "total": 100,
+           "p": 5,
+           "sentido": "sube"
+          }
+         }
         },
         {
          "q": "Baja un $50 %$",
          "solucion": "$0,5$",
          "pasos": [
           "Queda la mitad, el $50 %$."
-         ]
+         ],
+         "ver": {
+          "pagina": "porcentajes.html",
+          "modo": "variacion",
+          "datos": {
+           "total": 100,
+           "p": 50,
+           "sentido": "baja"
+          }
+         }
         },
         {
          "q": "Sube un $100 %$",
          "solucion": "$2$",
          "pasos": [
           "Queda el $200 %$: el doble."
-         ]
+         ],
+         "ver": {
+          "pagina": "porcentajes.html",
+          "modo": "variacion",
+          "datos": {
+           "total": 100,
+           "p": 100,
+           "sentido": "sube"
+          }
+         }
         }
        ]
       }
@@ -2654,7 +2860,14 @@ const CUADERNILLO = {
         "$x = 3$: $5 dot 3 - 2 = 15 - 2 = 13$",
         "$x = 0$: $5 dot 0 - 2 = 0 - 2 = -2$",
         "$x = -1$: $5 dot (-1) - 2 = -5 - 2 = -7$"
-       ]
+       ],
+       "ver": {
+        "pagina": "jerarquia.html",
+        "modo": "resolver",
+        "datos": {
+         "expresion": "5 · 3 - 2"
+        }
+       }
       },
       {
        "pide": "Calcula el valor de $x^2 + 3$ cuando $x = 2$ y cuando $x = -2$, y el de $4(a - 1)$ cuando $a = 6$.",
@@ -2663,7 +2876,14 @@ const CUADERNILLO = {
         "$x = 2$: $2^2 + 3 = 4 + 3 = 7$",
         "$x = -2$: $(-2)^2 + 3 = 4 + 3 = 7$ (menos por menos, más)",
         "$a = 6$: $4 dot (6 - 1) = 4 dot 5 = 20$"
-       ]
+       ],
+       "ver": {
+        "pagina": "jerarquia.html",
+        "modo": "resolver",
+        "datos": {
+         "expresion": "4 · (6 - 1)"
+        }
+       }
       },
       {
        "pide": "Eva dice que $3x^2$ vale $36$ cuando $x = 2$. ¿Tiene razón?",
@@ -2732,7 +2952,14 @@ const CUADERNILLO = {
         "$1$ mes: $30 + 25 = 55$~€.",
         "$2$ meses: $30 + 25 dot 2 = 80$~€.",
         "$3$ meses: $30 + 25 dot 3 = 105$~€."
-       ]
+       ],
+       "ver": {
+        "pagina": "jerarquia.html",
+        "modo": "resolver",
+        "datos": {
+         "expresion": "30 + 25 · 3"
+        }
+       }
       },
       {
        "pide": "Escribe lo que se paga por $m$ meses.",
@@ -2746,7 +2973,14 @@ const CUADERNILLO = {
        "solucion": "$255$~€",
        "pasos": [
         "$30 + 25 dot 9 = 30 + 225 = 255$~€"
-       ]
+       ],
+       "ver": {
+        "pagina": "jerarquia.html",
+        "modo": "resolver",
+        "datos": {
+         "expresion": "30 + 25 · 9"
+        }
+       }
       }
      ]
     },
@@ -2758,7 +2992,14 @@ const CUADERNILLO = {
        "solucion": "$21$, $18$ y $9$~cm.",
        "pasos": [
         "$24 - 3 = 21$; $24 - 3 dot 2 = 18$; $24 - 3 dot 5 = 9$."
-       ]
+       ],
+       "ver": {
+        "pagina": "jerarquia.html",
+        "modo": "resolver",
+        "datos": {
+         "expresion": "24 - 3 · 5"
+        }
+       }
       },
       {
        "pide": "Escribe lo que mide después de $t$ horas.",
@@ -3383,7 +3624,14 @@ const CUADERNILLO = {
          ]
         },
         "Comprobación: $-5 + 8 = 3$ ✓"
-       ]
+       ],
+       "ver": {
+        "pagina": "ecuaciones.html",
+        "modo": "resolver",
+        "datos": {
+         "ecuacion": "x + 8 = 3"
+        }
+       }
       }
      ]
     }
@@ -3654,7 +3902,17 @@ const CUADERNILLO = {
             "x = 7"
            ]
           }
-         ]
+         ],
+         "ver": {
+          "pagina": "ecuaciones.html",
+          "modo": "balanza",
+          "datos": {
+           "a": 1,
+           "b": 8,
+           "c": 0,
+           "d": 15
+          }
+         }
         },
         {
          "q": "$x - 5 = 11$",
@@ -3667,7 +3925,14 @@ const CUADERNILLO = {
             "x = 16"
            ]
           }
-         ]
+         ],
+         "ver": {
+          "pagina": "ecuaciones.html",
+          "modo": "resolver",
+          "datos": {
+           "ecuacion": "x - 5 = 11"
+          }
+         }
         },
         {
          "q": "$4x = 32$",
@@ -3680,7 +3945,14 @@ const CUADERNILLO = {
             "x = 8"
            ]
           }
-         ]
+         ],
+         "ver": {
+          "pagina": "ecuaciones.html",
+          "modo": "resolver",
+          "datos": {
+           "ecuacion": "4x = 32"
+          }
+         }
         },
         {
          "q": "$x/3 = 6$",
@@ -3693,7 +3965,14 @@ const CUADERNILLO = {
             "x = 18"
            ]
           }
-         ]
+         ],
+         "ver": {
+          "pagina": "ecuaciones.html",
+          "modo": "resolver",
+          "datos": {
+           "ecuacion": "x/3 = 6"
+          }
+         }
         },
         {
          "q": "$20 = x + 12$",
@@ -3706,7 +3985,17 @@ const CUADERNILLO = {
             "8 = x"
            ]
           }
-         ]
+         ],
+         "ver": {
+          "pagina": "ecuaciones.html",
+          "modo": "balanza",
+          "datos": {
+           "a": 0,
+           "b": 20,
+           "c": 1,
+           "d": 12
+          }
+         }
         },
         {
          "q": "$x + 7 = 3$",
@@ -3719,7 +4008,14 @@ const CUADERNILLO = {
             "x = -4"
            ]
           }
-         ]
+         ],
+         "ver": {
+          "pagina": "ecuaciones.html",
+          "modo": "resolver",
+          "datos": {
+           "ecuacion": "x + 7 = 3"
+          }
+         }
         }
        ]
       },
@@ -3764,7 +4060,14 @@ const CUADERNILLO = {
             "x = 6"
            ]
           }
-         ]
+         ],
+         "ver": {
+          "pagina": "ecuaciones.html",
+          "modo": "resolver",
+          "datos": {
+           "ecuacion": "4x - 1 = 23"
+          }
+         }
         },
         {
          "q": "$2x + 9 = 19$",
@@ -3804,7 +4107,14 @@ const CUADERNILLO = {
             "x = 3"
            ]
           }
-         ]
+         ],
+         "ver": {
+          "pagina": "ecuaciones.html",
+          "modo": "resolver",
+          "datos": {
+           "ecuacion": "6x - 5 = 13"
+          }
+         }
         },
         {
          "q": "$15 = 2x + 5$",
@@ -3844,7 +4154,14 @@ const CUADERNILLO = {
             "x = 10"
            ]
           }
-         ]
+         ],
+         "ver": {
+          "pagina": "ecuaciones.html",
+          "modo": "resolver",
+          "datos": {
+           "ecuacion": "x/2 + 1 = 6"
+          }
+         }
         }
        ]
       }
@@ -3923,7 +4240,14 @@ const CUADERNILLO = {
             "x = 3"
            ]
           }
-         ]
+         ],
+         "ver": {
+          "pagina": "ecuaciones.html",
+          "modo": "resolver",
+          "datos": {
+           "ecuacion": "7x - 2 = 3x + 10"
+          }
+         }
         },
         {
          "q": "$4x + 9 = 6x + 1$",
@@ -3968,7 +4292,14 @@ const CUADERNILLO = {
             "6 = x"
            ]
           }
-         ]
+         ],
+         "ver": {
+          "pagina": "ecuaciones.html",
+          "modo": "resolver",
+          "datos": {
+           "ecuacion": "x + 11 = 3x - 1"
+          }
+         }
         }
        ]
       },
@@ -3989,7 +4320,17 @@ const CUADERNILLO = {
             "x = 5"
            ]
           }
-         ]
+         ],
+         "ver": {
+          "pagina": "ecuaciones.html",
+          "modo": "balanza",
+          "datos": {
+           "a": 2,
+           "b": 8,
+           "c": 0,
+           "d": 18
+          }
+         }
         },
         {
          "q": "$3(x - 2) = 12$",
@@ -4005,7 +4346,14 @@ const CUADERNILLO = {
             "x = 6"
            ]
           }
-         ]
+         ],
+         "ver": {
+          "pagina": "ecuaciones.html",
+          "modo": "resolver",
+          "datos": {
+           "ecuacion": "3(x - 2) = 12"
+          }
+         }
         },
         {
          "q": "$4(x + 1) = 2x + 12$",
@@ -4023,7 +4371,17 @@ const CUADERNILLO = {
             "x = 4"
            ]
           }
-         ]
+         ],
+         "ver": {
+          "pagina": "ecuaciones.html",
+          "modo": "balanza",
+          "datos": {
+           "a": 4,
+           "b": 4,
+           "c": 2,
+           "d": 12
+          }
+         }
         },
         {
          "q": "$2(3x - 1) = 4x + 6$",
@@ -4041,7 +4399,14 @@ const CUADERNILLO = {
             "x = 4"
            ]
           }
-         ]
+         ],
+         "ver": {
+          "pagina": "ecuaciones.html",
+          "modo": "resolver",
+          "datos": {
+           "ecuacion": "2(3x - 1) = 4x + 6"
+          }
+         }
         },
         {
          "q": "$3(x + 1) = 2(x + 4)$",
@@ -4057,7 +4422,14 @@ const CUADERNILLO = {
             "x = 5"
            ]
           }
-         ]
+         ],
+         "ver": {
+          "pagina": "ecuaciones.html",
+          "modo": "resolver",
+          "datos": {
+           "ecuacion": "3(x + 1) = 2(x + 4)"
+          }
+         }
         }
        ]
       }
@@ -4081,7 +4453,17 @@ const CUADERNILLO = {
          ]
         },
         "Comprobación: $3 dot 5 + 4 = 19$ ✓"
-       ]
+       ],
+       "ver": {
+        "pagina": "ecuaciones.html",
+        "modo": "balanza",
+        "datos": {
+         "a": 3,
+         "b": 4,
+         "c": 0,
+         "d": 19
+        }
+       }
       },
       {
        "pide": "Nerea resuelve $2(x + 3) = 14$ así: $2x + 3 = 14$, $2x = 11$…",
@@ -4098,7 +4480,17 @@ const CUADERNILLO = {
          ]
         },
         "Comprobación: $2 dot (4 + 3) = 14$ ✓"
-       ]
+       ],
+       "ver": {
+        "pagina": "ecuaciones.html",
+        "modo": "balanza",
+        "datos": {
+         "a": 2,
+         "b": 6,
+         "c": 0,
+         "d": 14
+        }
+       }
       },
       {
        "pide": "Leo resuelve $5x = 2x + 9$ así: $7x = 9$…",
@@ -4115,7 +4507,17 @@ const CUADERNILLO = {
          ]
         },
         "Comprobación: $5 dot 3 = 15$ y $2 dot 3 + 9 = 15$ ✓"
-       ]
+       ],
+       "ver": {
+        "pagina": "ecuaciones.html",
+        "modo": "balanza",
+        "datos": {
+         "a": 5,
+         "b": 0,
+         "c": 2,
+         "d": 9
+        }
+       }
       }
      ]
     }
@@ -4255,7 +4657,14 @@ const CUADERNILLO = {
          ]
         },
         "Comprobación: $18 + 12 = 30$ ✓"
-       ]
+       ],
+       "ver": {
+        "pagina": "ecuaciones.html",
+        "modo": "resolver",
+        "datos": {
+         "ecuacion": "x + 12 = 30"
+        }
+       }
       },
       {
        "pide": "El doble de un número, menos $5$, es $27$.",
@@ -4271,7 +4680,14 @@ const CUADERNILLO = {
          ]
         },
         "Comprobación: $2 dot 16 - 5 = 27$ ✓"
-       ]
+       ],
+       "ver": {
+        "pagina": "ecuaciones.html",
+        "modo": "resolver",
+        "datos": {
+         "ecuacion": "2x - 5 = 27"
+        }
+       }
       },
       {
        "pide": "La mitad de un número, más $6$, es $10$.",
@@ -4287,7 +4703,14 @@ const CUADERNILLO = {
          ]
         },
         "Comprobación: $8 : 2 + 6 = 10$ ✓"
-       ]
+       ],
+       "ver": {
+        "pagina": "ecuaciones.html",
+        "modo": "resolver",
+        "datos": {
+         "ecuacion": "x/2 + 6 = 10"
+        }
+       }
       },
       {
        "pide": "Si al triple de un número le resto $4$, me sale lo mismo que si al número le sumo $10$.",
@@ -4305,7 +4728,14 @@ const CUADERNILLO = {
          ]
         },
         "Comprobación: $3 dot 7 - 4 = 17$ y $7 + 10 = 17$ ✓"
-       ]
+       ],
+       "ver": {
+        "pagina": "ecuaciones.html",
+        "modo": "resolver",
+        "datos": {
+         "ecuacion": "3x - 4 = x + 10"
+        }
+       }
       }
      ]
     },
@@ -4327,7 +4757,17 @@ const CUADERNILLO = {
          ]
         },
         "Comprobación: $4 dot 3 + 3 = 15$ ✓"
-       ]
+       ],
+       "ver": {
+        "pagina": "ecuaciones.html",
+        "modo": "balanza",
+        "datos": {
+         "a": 4,
+         "b": 3,
+         "c": 0,
+         "d": 15
+        }
+       }
       },
       {
        "pide": "La entrada a un museo cuesta $6$~€ por persona, y la guía, $10$~€ por grupo. Un grupo ha pagado $70$~€ en total. ¿Cuántas personas son?",
@@ -4344,7 +4784,14 @@ const CUADERNILLO = {
          ]
         },
         "Comprobación: $6 dot 10 + 10 = 70$ ✓"
-       ]
+       ],
+       "ver": {
+        "pagina": "ecuaciones.html",
+        "modo": "resolver",
+        "datos": {
+         "ecuacion": "6x + 10 = 70"
+        }
+       }
       },
       {
        "pide": "En un concierto, la entrada de adulto cuesta $5$~€ más que la infantil. Una familia compra $2$ entradas de adulto y $3$ infantiles y paga $40$~€. ¿Cuánto cuesta cada entrada?",
@@ -4362,7 +4809,14 @@ const CUADERNILLO = {
          ]
         },
         "Infantil, $6$~€; adulto, $11$~€. Comprobación: $2 dot 11 + 3 dot 6 = 22 + 18 = 40$ ✓"
-       ]
+       ],
+       "ver": {
+        "pagina": "ecuaciones.html",
+        "modo": "resolver",
+        "datos": {
+         "ecuacion": "2(x + 5) + 3x = 40"
+        }
+       }
       }
      ]
     },
@@ -4441,7 +4895,18 @@ const CUADERNILLO = {
          ]
         },
         "Comprobación: $22 + 23 = 45$ ✓"
-       ]
+       ],
+       "ver": {
+        "pagina": "ecuaciones.html",
+        "modo": "barras",
+        "datos": {
+         "m": 1,
+         "k": 1,
+         "total": 45,
+         "n1": "El primero",
+         "n2": "El siguiente"
+        }
+       }
       },
       {
        "pide": "El largo de un rectángulo mide $5$~cm más que el ancho, y el perímetro es de $50$~cm. ¿Cuánto mide cada lado?",
@@ -4459,7 +4924,14 @@ const CUADERNILLO = {
          ]
         },
         "Comprobación: $10 + 15 + 10 + 15 = 50$ ✓"
-       ]
+       ],
+       "ver": {
+        "pagina": "ecuaciones.html",
+        "modo": "resolver",
+        "datos": {
+         "ecuacion": "x + (x + 5) + x + (x + 5) = 50"
+        }
+       }
       }
      ]
     },
@@ -4484,7 +4956,14 @@ const CUADERNILLO = {
          ]
         },
         "Comprobación: Carla, $60 - 24 = 36$~€; Diego, $12 + 24 = 36$~€ ✓"
-       ]
+       ],
+       "ver": {
+        "pagina": "ecuaciones.html",
+        "modo": "resolver",
+        "datos": {
+         "ecuacion": "60 - 4x = 12 + 4x"
+        }
+       }
       },
       {
        "pide": "Una empresa de mudanzas cobra $30$~€ fijos y $2$~€ por kilómetro. Otra no cobra nada fijo, pero cobra $5$~€ por kilómetro. ¿Para cuántos kilómetros cuestan lo mismo?",
@@ -4502,7 +4981,14 @@ const CUADERNILLO = {
          ]
         },
         "Comprobación: $30 + 20 = 50$~€ y $5 dot 10 = 50$~€ ✓"
-       ]
+       ],
+       "ver": {
+        "pagina": "ecuaciones.html",
+        "modo": "resolver",
+        "datos": {
+         "ecuacion": "30 + 2x = 5x"
+        }
+       }
       },
       {
        "pide": "Inventa un problema que se resuelva con la ecuación $2x + 3 = 15$ y resuélvelo.",
@@ -4519,7 +5005,17 @@ const CUADERNILLO = {
          ]
         },
         "Cada libreta cuesta $6$~€."
-       ]
+       ],
+       "ver": {
+        "pagina": "ecuaciones.html",
+        "modo": "balanza",
+        "datos": {
+         "a": 2,
+         "b": 3,
+         "c": 0,
+         "d": 15
+        }
+       }
       }
      ]
     }

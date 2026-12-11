@@ -58,6 +58,7 @@ sup { font-size: .72em; vertical-align: super; line-height: 0; }
 .cuerpo { flex: 1; min-width: 0; }
 .pide, .q { margin: 0 0 .4rem; }
 .q { font-size: 1.1rem; }
+.botones { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1.2rem; }
 .mostrar { font: inherit; font-size: .95rem; font-weight: 700; border: 0; border-radius: 999px; padding: .35rem 1rem; min-height: 40px; background: var(--accent-soft); color: var(--accent); cursor: pointer; }
 .mostrar[aria-expanded="true"] { background: var(--accent); color: #fff; }
 .solucion { margin-top: .6rem; padding: .7rem 1rem; border-radius: 12px; background: var(--ok-soft); }

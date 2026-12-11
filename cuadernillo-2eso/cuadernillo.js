@@ -188,15 +188,15 @@ function aprende(t) {
   nuevaIdea();
 }
 
-// Soluciones: cada apartado (o cada cálculo) con su botón; la solución se
-// despliega debajo, con los pasos y la herramienta.
+// Soluciones: cada apartado (o cada cálculo) con su botón y, al lado, la
+// herramienta paso a paso si la tiene; la solución se despliega debajo.
 function soluciones(t, enfoque) {
   const nums = numeros()[t.id];
   let k = 0;
   const desplegable = (x, enunciado) => {
     const id = `s${k++}`;
-    return `<button type="button" class="mostrar" aria-expanded="false" aria-controls="${id}">Ver solución</button>
-      <div class="solucion" id="${id}" hidden><p class="resultado">${md(x.solucion)}</p>${(x.pasos || []).map(paso).join("")}${x.ver ? `<div class="ver-fila">${enlaceVer(x.ver, enunciado)}</div>` : ""}</div>`;
+    return `<div class="botones"><button type="button" class="mostrar" aria-expanded="false" aria-controls="${id}">Ver solución</button>${enlaceVer(x.ver, enunciado)}</div>
+      <div class="solucion" id="${id}" hidden><p class="resultado">${md(x.solucion)}</p>${(x.pasos || []).map(paso).join("")}</div>`;
   };
   const item = (it, marca, contexto) => `<div class="item">${marca ? `<span class="marca">${marca}</span>` : ""}<div class="cuerpo">${it.q ? `<p class="q">${md(it.q)}</p>` : ""}${dibujo(it.balanza)}${desplegable(it, it.q || contexto)}</div></div>`;
   const ejercicios = t.ejercicios.map((e, i) => {
