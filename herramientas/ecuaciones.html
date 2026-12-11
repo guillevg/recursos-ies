@@ -45,7 +45,9 @@
   .vertical { display: grid; grid-template-columns: 1fr auto auto auto 1fr; justify-content: center; align-items: center;
               column-gap: 0.5rem; row-gap: 0.15rem; font-size: 1.7rem; padding: 0.6rem 0; font-variant-numeric: tabular-nums; }
   .vertical .izq { text-align: right; }
-  .vertical .op { color: var(--suave); font-size: 0.8em; white-space: nowrap; }
+  .vertical .op { color: var(--rojo); font-weight: 700; font-size: 0.8em; white-space: nowrap; }
+  /* Flecha curva en rojo, como en clase: entra en las filas de arriba y abajo. */
+  .vertical .curva { width: 0.75em; height: 2.3em; margin: -0.75em 0.15em; vertical-align: middle; }
   .vertical .op.i { text-align: right; padding-right: 0.8rem; }
   .vertical .op.d { text-align: left; padding-left: 0.8rem; }
   .vertical .final { color: var(--acento); font-weight: 700; }
@@ -354,6 +356,10 @@ function sustituir(lado, x) {
 // Un lado de la comprobación: la cuenta con la x cambiada, y lo que da (si no tiene x, solo el número).
 const cuenta = (lado, x, v) => lado.some(p => p.x || p.dentro) || lado.length > 1 ? `${sustituir(lado, x)} = ${numQ(v)}` : numQ(v);
 
+// Flecha curva de una fila a la siguiente, por fuera de la ecuación (como en
+// clase): `izq` abombada hacia la izquierda; la derecha, su reflejo.
+const curva = izq => `<svg class="curva" viewBox="0 0 20 40" aria-hidden="true"><g${izq ? "" : ' transform="matrix(-1 0 0 1 20 0)"'} fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3 Q2 20 14 36"/><path d="M13.2 29 L14 36 L7.6 33.3"/></g></svg>`;
+
 function dibujarResolver(r) {
   document.getElementById("ver-ecuacion").hidden = true;
   const { filas, x, izq, der, vIzq, vDer } = r;
@@ -361,7 +367,7 @@ function dibujarResolver(r) {
   let html = `<span></span><span class="izq">${ladoHTML(filas[0].izq)}</span><span>=</span><span>${ladoHTML(filas[0].der)}</span><span></span>`;
   filas.slice(1).forEach((f, i) => {
     const k = i + 1, op = opHTML(f.op), ultima = k === n - 1;
-    html += op ? `<span class="op i ver${k}">${op} ↓</span><span class="ver${k}"></span><span class="ver${k}"></span><span class="ver${k}"></span><span class="op d ver${k}">↓ ${op}</span>`
+    html += op ? `<span class="op i ver${k}">${op}${curva(true)}</span><span class="ver${k}"></span><span class="ver${k}"></span><span class="ver${k}"></span><span class="op d ver${k}">${curva(false)}${op}</span>`
                : `<span class="ver${k}"></span><span class="ver${k}"></span><span class="ver${k}"></span><span class="ver${k}"></span><span class="ver${k}"></span>`;
     html += `<span class="ver${k}"></span><span class="izq ver${k} ${ultima ? "final" : ""}">${ladoHTML(f.izq)}</span><span class="ver${k}">=</span><span class="ver${k} ${ultima ? "final" : ""}">${ladoHTML(f.der)}</span><span class="ver${k}"></span>`;
   });

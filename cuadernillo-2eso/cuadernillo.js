@@ -77,13 +77,16 @@ function md(s) {
 }
 
 // Resolución en vertical: ecuación, operación en los dos lados, ecuación…
+// Flecha curva de una fila a la siguiente, por fuera de la ecuación (como en
+// clase): `izq` abombada hacia la izquierda; la derecha, su reflejo.
+const curva = izq => `<svg class="curva" viewBox="0 0 20 40" aria-hidden="true"><g${izq ? "" : ' transform="matrix(-1 0 0 1 20 0)"'} fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3 Q2 20 14 36"/><path d="M13.2 29 L14 36 L7.6 33.3"/></g></svg>`;
 function vertical(l) {
   const lados = e => e.split("=").map(x => formula(x.trim()));
   const fila = e => { const [a, b] = lados(e); return `<span></span><span class="izq">${a}</span><span class="igual">=</span><span>${b}</span><span></span>`; };
   let html = fila(l[0]);
   for (let k = 1; k < l.length; k += 2) {
     const op = l[k] ? formula(l[k]) : "";
-    html += l[k] ? `<span class="op">${op} ↓</span><span></span><span></span><span></span><span class="op">↓ ${op}</span>` : `<span class="op-vacia"></span><span></span><span></span><span></span><span></span>`;
+    html += l[k] ? `<span class="op">${op}${curva(true)}</span><span></span><span></span><span></span><span class="op">${curva(false)}${op}</span>` : `<span class="op-vacia"></span><span></span><span></span><span></span><span></span>`;
     html += fila(l[k + 1]);
   }
   return `<div class="vertical">${html}</div>`;

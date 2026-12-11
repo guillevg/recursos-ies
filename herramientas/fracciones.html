@@ -221,8 +221,11 @@ function leer() {
 
 function construir() {
   const { a, b, c, d, op } = leer();
-  const N = b * d, A = a * d, B = c * b, R = op === "+" ? A + B : A - B;
-  e = { a, b, c, d, op, N, A, B, R, negativo: R < 0 };
+  // Con el mismo denominador no hace falta el truco: los trozos ya son
+  // iguales, se dibujan los dos con cortes verticales y se cuentan.
+  const igual = b === d, F = igual ? 1 : d;   // filas de cada rectángulo
+  const N = igual ? b : b * d, A = igual ? a : a * d, B = igual ? c : c * b, R = op === "+" ? A + B : A - B;
+  e = { a, b, c, d, op, N, A, B, R, negativo: R < 0, igual, orden: igual ? [0, 4, 5] : [0, 1, 2, 3, 4, 5] };
   const signo = op === "+" ? "+" : "−";
   const escena = document.getElementById("escena");
   escena.innerHTML = "";
@@ -250,18 +253,20 @@ function construir() {
   };
 
   // Primera fracción: cortes verticales; recibe los horizontales en el paso 1.
-  const svgA = rectangulo({ cols: b, filas: d, claseCelda: j => j < a ? "azul" : "blanco",
-    lineas: [{ dir: "v", clase: "base" }, { dir: "h", clase: "extra ext1" }], muestra: [b - 1, d - 1] });
+  const svgA = rectangulo({ cols: b, filas: F, claseCelda: j => j < a ? "azul" : "blanco",
+    lineas: igual ? [{ dir: "v", clase: "base" }] : [{ dir: "v", clase: "base" }, { dir: "h", clase: "extra ext1" }], muestra: igual ? null : [b - 1, d - 1] });
   // Segunda fracción: cortes horizontales; recibe los verticales en el paso 2.
-  const svgB = rectangulo({ cols: b, filas: d, claseCelda: (j, i) => i < c ? "naranja" : "blanco",
-    lineas: [{ dir: "h", clase: "base" }, { dir: "v", clase: "extra ext2" }], muestra: [b - 1, d - 1] });
+  const svgB = igual
+    ? rectangulo({ cols: d, filas: 1, claseCelda: j => j < c ? "naranja" : "blanco", lineas: [{ dir: "v", clase: "base" }] })
+    : rectangulo({ cols: b, filas: d, claseCelda: (j, i) => i < c ? "naranja" : "blanco",
+        lineas: [{ dir: "h", clase: "base" }, { dir: "v", clase: "extra ext2" }], muestra: [b - 1, d - 1] });
 
   // Resultado: rectángulos de N trozos. En la suma, los azules donde estaban
   // y los naranjas llenando los huecos por columnas (y un segundo rectángulo
   // si se pasa de un entero). En la resta, se tachan trozos azules.
   const nRects = op === "+" && R > N ? 2 : 1;
   const colMayor = [];  // orden de relleno: rectángulo, columna, fila
-  for (let r = 0; r < nRects; r++) for (let j = 0; j < b; j++) for (let i = 0; i < d; i++) colMayor.push([r, j, i]);
+  for (let r = 0; r < nRects; r++) for (let j = 0; j < b; j++) for (let i = 0; i < F; i++) colMayor.push([r, j, i]);
   const clases = {};
   const paso4 = n => Math.min(90, 1400 / Math.max(1, n));
   if (op === "+") {
@@ -290,15 +295,15 @@ function construir() {
   };
   const svgsR = [];
   for (let r = 0; r < nRects; r++)
-    svgsR.push(rectangulo({ cols: b, filas: d, claseCelda: (j, i) => clases[[r, j, i]] ?? "blanco",
-      lineas: [{ dir: "v", clase: "base" }, { dir: "h", clase: "base" }], extra: tachones(r) }));
+    svgsR.push(rectangulo({ cols: b, filas: F, claseCelda: (j, i) => clases[[r, j, i]] ?? "blanco",
+      lineas: igual ? [{ dir: "v", clase: "base" }] : [{ dir: "v", clase: "base" }, { dir: "h", clase: "base" }], extra: tachones(r) }));
 
   const g = mcd(Math.abs(R), N);
   const simp = g > 1 && R !== 0 ? `<span class="ver5">= ${N / g === 1 ? R / g : frac(R / g, N / g)}</span>` : "";
   escena.append(
-    panel([svgA], `${frac(a, b)}<span class="ver1">= ${frac(A, N)}</span>`),
+    panel([svgA], `${frac(a, b)}${igual ? "" : `<span class="ver1">= ${frac(A, N)}</span>`}`),
     texto(signo),
-    panel([svgB], `${frac(c, d)}<span class="ver2">= ${frac(B, N)}</span>`),
+    panel([svgB], `${frac(c, d)}${igual ? "" : `<span class="ver2">= ${frac(B, N)}</span>`}`),
   );
   // «=» y resultado, en un bloque que se ensancha en el paso 4: los
   // rectángulos de la izquierda se desplazan solos para seguir centrados.
@@ -313,10 +318,26 @@ function textos() {
   const { a, b, c, d, op, N, A, B, R } = e;
   const suma = op === "+", signo = suma ? "+" : "−";
   const g = mcd(Math.abs(R), N), mcm = b * d / mcd(b, d);
+  const simplificar = g > 1 && R !== 0 ? `<p>Se puede <b>simplificar</b> dividiendo arriba y abajo entre ${g}: es como juntar los trozos de ${g} en ${g}.</p>` : "";
+  if (e.igual) return [
+    ["Las dos fracciones",
+     `<p>Las dos fracciones tienen el <b>mismo denominador</b>, ${b}: los dos rectángulos están partidos en ${nombre(b)}, trozos del mismo tamaño.</p>
+      <p>No hace falta buscar un denominador común: podemos ${suma ? "sumar" : "restar"} contando trozos.</p>
+      ${e.negativo ? `<p class="aviso">La segunda fracción es mayor que la primera: el resultado sería negativo. Cambia el orden de las fracciones para verlo con rectángulos.</p>` : ""}`],
+    [suma ? "Juntamos los trozos" : "Quitamos los trozos",
+     suma
+       ? `<p>Ponemos los ${a} trozos azules y añadimos los ${c} naranjas: en total, ${a} + ${c} = <b>${R}</b> ${nombre(b)}.</p>
+          ${R > N ? `<p>Son más de ${N}: no caben en un rectángulo, así que el resultado es <b>mayor que un entero</b>.</p>` : ""}`
+       : `<p>De los ${a} trozos azules quitamos (tachamos) ${c}: quedan ${a} − ${c} = <b>${R}</b> ${nombre(b)}.</p>`],
+    ["Resultado",
+     `<p>${frac(a, b)} ${signo} ${frac(c, d)} = <b>${frac(R, N)}</b>${g > 1 && R !== 0 ? ` = <b>${N / g === 1 ? R / g : frac(R / g, N / g)}</b>` : ""}${R > N && R < 2 * N ? ` = 1 y ${frac(R - N, N)}` : ""}</p>
+      <p>Con el mismo denominador, se ${suma ? "suman" : "restan"} los numeradores y el denominador se queda igual: los trozos no cambian de tamaño.</p>
+      ${simplificar}${R === 0 ? "<p>Las dos fracciones eran iguales: el resultado es 0.</p>" : ""}`],
+  ];
   const lista = [
     ["Las dos fracciones",
      `<p>Dibujamos ${frac(a, b)} con cortes <b>verticales</b> (${b} ${b === 1 ? "trozo" : "trozos"}) y ${frac(c, d)} con cortes <b>horizontales</b> (${d} ${d === 1 ? "trozo" : "trozos"}).</p>
-      <p>${b === d ? "Aquí los trozos ya son del mismo tamaño, pero vamos a ver qué hace el truco." : "Los trozos de un rectángulo y del otro no son del mismo tamaño: todavía no podemos contarlos para " + (suma ? "sumar" : "restar") + "."}</p>
+      <p>Los trozos de un rectángulo y del otro no son del mismo tamaño: todavía no podemos contarlos para ${suma ? "sumar" : "restar"}.</p>
       ${e.negativo ? `<p class="aviso">La segunda fracción es mayor que la primera: el resultado sería negativo. Cambia el orden de las fracciones para verlo con rectángulos.</p>` : ""}`],
     ["Los cortes del segundo, en el primero",
      `<p>Cortamos el primer rectángulo también con los ${d - 1} ${d - 1 === 1 ? "corte horizontal" : "cortes horizontales"} del segundo. Cada trozo queda partido en ${d}.</p>
@@ -341,17 +362,20 @@ function textos() {
   return lista;
 }
 
+// `paso` cuenta los pasos que se ven; `e.orden` dice qué paso de la escena
+// (s1…s5) es cada uno (con el mismo denominador se salta el truco).
 function ir(n) {
-  paso = Math.max(0, Math.min(PASOS - 1, n));
+  const total = e.orden.length;
+  paso = Math.max(0, Math.min(total - 1, n));
   if (e.negativo) paso = 0;
-  const escena = document.getElementById("escena");
-  for (let k = 1; k < PASOS; k++) escena.classList.toggle("s" + k, paso >= k);
+  const escena = document.getElementById("escena"), s = e.orden[paso];
+  for (let k = 1; k < PASOS; k++) escena.classList.toggle("s" + k, s >= k);
   const [titulo, texto] = textos()[paso];
-  document.getElementById("titulo-paso").textContent = `Paso ${paso + 1} de ${PASOS} · ${titulo}`;
+  document.getElementById("titulo-paso").textContent = `Paso ${paso + 1} de ${total} · ${titulo}`;
   document.getElementById("texto-paso").innerHTML = texto;
   document.getElementById("anterior").disabled = paso === 0;
-  document.getElementById("siguiente").disabled = paso === PASOS - 1 || e.negativo;
-  document.getElementById("puntos").innerHTML = Array.from({ length: PASOS }, (_, k) => `<i class="${k <= paso ? "hecho" : ""}"></i>`).join("");
+  document.getElementById("siguiente").disabled = paso === total - 1 || e.negativo;
+  document.getElementById("puntos").innerHTML = Array.from({ length: total }, (_, k) => `<i class="${k <= paso ? "hecho" : ""}"></i>`).join("");
 }
 
 function ponerEjemplo(a, b, op, c, d) {
