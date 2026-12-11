@@ -1,0 +1,80 @@
+/* Cuadernillo de repaso: sobre estilo.css de la web de repaso (mismos colores,
+   letra y ventana), una columna de lectura con la teoría y las soluciones. */
+.cuadernillo { max-width: 720px; }
+.cuadernillo .f { font-weight: inherit; }
+.m { font-variant-numeric: tabular-nums; }
+.vertical .m, .q .m { white-space: nowrap; }
+.m .f { vertical-align: middle; }
+.radicando { border-top: 1.5px solid currentColor; padding-left: .1em; }
+sup { font-size: .72em; vertical-align: super; line-height: 0; }
+
+/* Índice */
+.parte { font-size: 1.05rem; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin: 2.2rem 0 .7rem; }
+.temas { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+.temas a { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .2rem 1rem; padding: .9rem 1.1rem; border-radius: 14px; background: var(--surface); border: 2px solid var(--line); color: inherit; text-decoration: none; }
+.temas a:hover { border-color: var(--accent); }
+.temas .nombre { font-weight: 600; font-size: 1.08rem; }
+.temas .nums { color: var(--muted); font-size: .92rem; }
+.numeros { display: grid; grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); gap: .5rem; }
+.numeros a { display: grid; place-items: center; min-height: 48px; border-radius: 12px; background: var(--surface); border: 2px solid var(--line); color: var(--fg); font-weight: 700; text-decoration: none; }
+.numeros a:hover { border-color: var(--accent); color: var(--accent); }
+
+/* Cabecera del tema: dos pestañas */
+.cuadernillo h1 { margin-bottom: 1.2rem; }
+.pestañas { display: inline-flex; border: 2px solid var(--accent); border-radius: 12px; overflow: hidden; margin-bottom: 1.8rem; }
+.pestañas a { font-weight: 600; text-decoration: none; background: var(--surface); color: var(--accent); padding: .5rem 1.2rem; min-height: 44px; display: grid; place-items: center; }
+.pestañas a[aria-current="page"] { background: var(--accent); color: #fff; }
+
+/* Aprende: ideas con sus ejemplos, que aparecen poco a poco */
+.idea + .idea { margin-top: 2.4rem; }
+.texto-idea { font-size: 1.15rem; margin: 0 0 1rem; }
+.ejemplo { background: var(--surface); border-radius: 16px; padding: 1rem 1.2rem; margin-top: 1rem; border-left: 5px solid var(--accent-soft); }
+.enunciado-ej { font-weight: 600; font-size: 1.12rem; margin: 0 0 .6rem; }
+.pasos p { margin: .5rem 0; font-size: 1.06rem; }
+.acciones { flex-wrap: wrap; gap: .8rem; }
+.secundario { font: inherit; font-size: 1.05rem; font-weight: 700; border: 2px solid var(--accent); border-radius: 14px; padding: 0 1.6rem; min-height: 58px; background: var(--surface); color: var(--accent); cursor: pointer; }
+.secundario:hover { background: var(--accent-soft); }
+
+/* Resolución en vertical, como en clase */
+.vertical { display: grid; grid-template-columns: auto auto auto auto auto; justify-content: center; column-gap: .45rem; row-gap: .2rem; margin: .8rem 0; font-size: 1.12rem; }
+.vertical .izq { text-align: right; }
+.vertical .igual { text-align: center; }
+.vertical .op { color: var(--muted); font-size: .9em; white-space: nowrap; }
+.vertical .op:first-child, .vertical > .op:nth-child(5n + 1) { text-align: right; padding-right: .6rem; }
+.vertical > .op:nth-child(5n) { padding-left: .6rem; }
+
+.balanza { max-width: 420px; margin: .4rem auto .8rem; }
+.balanza svg { display: block; width: 100%; height: auto; }
+
+/* Soluciones */
+.ejercicio { background: var(--surface); border-radius: 16px; padding: 1rem 1.2rem 1.2rem; margin-bottom: 1.2rem; scroll-margin-top: 1rem; }
+.ejercicio h2 { display: flex; gap: .7rem; align-items: baseline; font-size: 1.08rem; font-weight: 600; margin: 0 0 .6rem; line-height: 1.45; }
+.ejercicio .num { flex: none; display: grid; place-items: center; min-width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 800; font-size: 1rem; }
+.apartado, .item { display: flex; gap: .6rem; padding: .6rem 0; border-top: 1px solid var(--line); }
+.ejercicio h2 + .apartado, .ejercicio h2 + .item { border-top: 0; }
+.items .item { padding: .45rem 0; border-top: 1px dashed var(--line); }
+.items .item:first-child { border-top: 0; }
+.marca { flex: none; font-weight: 700; color: var(--muted); min-width: 1.4rem; }
+.cuerpo { flex: 1; min-width: 0; }
+.pide, .q { margin: 0 0 .4rem; }
+.q { font-size: 1.1rem; }
+.mostrar { font: inherit; font-size: .95rem; font-weight: 700; border: 0; border-radius: 999px; padding: .35rem 1rem; min-height: 40px; background: var(--accent-soft); color: var(--accent); cursor: pointer; }
+.mostrar[aria-expanded="true"] { background: var(--accent); color: #fff; }
+.solucion { margin-top: .6rem; padding: .7rem 1rem; border-radius: 12px; background: var(--ok-soft); }
+.solucion p { margin: .4rem 0; }
+.resultado { font-weight: 800; color: var(--ok); }
+.ver-fila { margin-top: .7rem; }
+.ver { display: inline-flex; align-items: center; gap: .4rem; font-weight: 700; color: var(--accent); text-decoration: none; min-height: 44px; }
+.ver .icono { width: 22px; height: 22px; }
+.ver:hover { text-decoration: underline; }
+.vecinos { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2rem; }
+.vecinos a { color: var(--accent); font-weight: 600; text-decoration: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .pasos > *, .ejemplo, .solucion:not([hidden]) { animation: aparece .25s ease-out; }
+  @keyframes aparece { from { opacity: 0; transform: translateY(4px); } }
+}
+@media (max-width: 480px) {
+  .ejemplo, .ejercicio { padding-inline: .9rem; }
+  .vertical { font-size: 1.02rem; }
+}

@@ -34,31 +34,6 @@
     return `Con ${X} = ${vfmt(V)}, el primer miembro vale ${vfmt(L(V))} y el segundo ${vfmt(R(V))}: no son iguales.`;
   }
 
-  // ------------------------------------------------------------ dibujo de la balanza
-  // a cajas y b pesas a la izquierda; c cajas y d pesas a la derecha (como ecuaciones.html).
-  function balanzaSVG({ a, b, c, d }, x = null) {
-    const filas = (n, k) => Math.ceil(n / k);
-    const alto = Math.max(44, ...[[a, b], [c, d]].map(([cj, ps]) => Math.max(filas(cj, 3) * 44, filas(ps, 5) * 19)));
-    const yp = 10 + alto;
-    let s = `<svg viewBox="0 0 600 ${yp + 92}" role="img" aria-label="Balanza equilibrada: ${a} cajas y ${b} pesas en un platillo; ${c} cajas y ${d} pesas en el otro">`;
-    s += `<rect class="bal-hierro" x="145" y="${yp + 26}" width="310" height="7" rx="2"/>`;
-    s += `<polygon class="bal-pie" points="300,${yp + 30} 276,${yp + 84} 324,${yp + 84}"/><rect class="bal-hierro" x="255" y="${yp + 84}" width="90" height="6" rx="2"/>`;
-    [[150, a, b], [450, c, d]].forEach(([xc, cj, ps]) => {
-      const x0 = xc - 120;
-      s += `<rect class="bal-hierro" x="${xc - 3}" y="${yp + 4}" width="6" height="24"/><rect class="bal-hierro" x="${x0}" y="${yp}" width="240" height="6" rx="2"/>`;
-      for (let i = 0; i < cj; i++) {
-        const bx = x0 + 6 + (i % 3) * 44, by = yp - 42 - Math.floor(i / 3) * 44;
-        s += `<rect class="c-azul caja" x="${bx}" y="${by}" width="40" height="40" rx="4"/><text class="t-seg" x="${bx + 20}" y="${by + 26}">${x === null ? "?" : x}</text>`;
-      }
-      const xp = x0 + 6 + Math.min(cj, 3) * 44 + (cj ? 6 : 0);
-      for (let i = 0; i < ps; i++) {
-        const cx = xp + 10 + (i % 5) * 19, cy = yp - 10 - Math.floor(i / 5) * 19;
-        s += `<circle class="pesa" cx="${cx}" cy="${cy}" r="8.5"/><text class="t-pesa" x="${cx}" y="${cy + 4}">1</text>`;
-      }
-    });
-    return s + `</svg>`;
-  }
-
   // ------------------------------------------------------------ ecuaciones al azar
   // Cada tipo devuelve { izq, der, x, L, R, pasos } (L y R: los dos miembros como funciones).
   const ECUACIONES = {
