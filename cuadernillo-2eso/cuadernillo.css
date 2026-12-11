@@ -36,14 +36,15 @@ sup { font-size: .72em; vertical-align: super; line-height: 0; }
 .secundario:hover { background: var(--accent-soft); }
 
 /* Resolución en vertical, como en clase */
-.vertical { display: grid; grid-template-columns: auto auto auto auto auto; justify-content: center; column-gap: .45rem; row-gap: .2rem; margin: .8rem 0; font-size: 1.12rem; }
+.vertical { display: grid; grid-template-columns: repeat(7, auto); justify-content: safe center; overflow-x: auto; align-items: center; column-gap: .45rem; row-gap: .2rem; margin: .8rem 0; font-size: 1.12rem; }
 .vertical .izq { text-align: right; }
 .vertical .igual { text-align: center; }
+/* La operación y la flecha curva, en rojo como en clase. La flecha tiene su
+   columna y entra un poco en las ecuaciones de arriba y de abajo. */
 .vertical .op { color: var(--bad); font-weight: 600; font-size: .9em; white-space: nowrap; }
-/* La flecha curva en rojo, como en clase: ocupa también parte de las filas de arriba y abajo. */
-.vertical .curva { width: .75em; height: 2.3em; margin: -.75em .15em; vertical-align: middle; }
-.vertical .op:first-child, .vertical > .op:nth-child(5n + 1) { text-align: right; padding-right: .6rem; }
-.vertical > .op:nth-child(5n) { padding-left: .6rem; }
+.vertical .op.i { text-align: right; }
+.vertical .flecha { position: relative; align-self: stretch; width: 1em; color: var(--bad); margin: 0 .35rem; }
+.vertical .flecha svg { position: absolute; left: 0; top: 50%; width: 1em; height: 2.4em; transform: translateY(-50%); }
 
 .balanza { max-width: 420px; margin: .4rem auto .8rem; }
 .balanza svg { display: block; width: 100%; height: auto; }
@@ -65,6 +66,8 @@ sup { font-size: .72em; vertical-align: super; line-height: 0; }
 .mostrar[aria-expanded="true"] { background: var(--accent); color: #fff; }
 .solucion { margin-top: .6rem; padding: .7rem 1rem; border-radius: 12px; background: var(--ok-soft); }
 .solucion p { margin: .4rem 0; }
+/* La marca de comprobación, en verde */
+.bien { color: var(--ok); font-weight: 800; }
 .resultado { font-weight: 800; color: var(--ok); }
 .ver-fila { margin-top: .7rem; }
 .ver { display: inline-flex; align-items: center; gap: .4rem; font-weight: 700; color: var(--accent); text-decoration: none; min-height: 44px; }

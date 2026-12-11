@@ -73,20 +73,24 @@ function formula(s) {
 // traducidas no tienen asteriscos).
 function md(s) {
   return s.split("$").map((p, k) => k % 2 ? formula(p) :
-    esc(p).replace(/(\d)~(\d)/g, "$1\u202f$2").replace(/~/g, "\u00a0")).join("").replace(/\*([^*]+)\*/g, "<strong>$1</strong>");
+    esc(p).replace(/(\d)~(\d)/g, "$1\u202f$2").replace(/~/g, "\u00a0").replace(/✓/g, '<span class="bien">✔</span>')).join("").replace(/\*([^*]+)\*/g, "<strong>$1</strong>");
 }
 
 // Resolución en vertical: ecuación, operación en los dos lados, ecuación…
-// Flecha curva de una fila a la siguiente, por fuera de la ecuación (como en
-// clase): `izq` abombada hacia la izquierda; la derecha, su reflejo.
-const curva = izq => `<svg class="curva" viewBox="0 0 20 40" aria-hidden="true"><g${izq ? "" : ' transform="matrix(-1 0 0 1 20 0)"'} fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3 Q2 20 14 36"/><path d="M13.2 29 L14 36 L7.6 33.3"/></g></svg>`;
+// Flecha curva de una ecuación a la siguiente, en su propia columna (todas en
+// la misma vertical, por fuera de la ecuación más ancha), como en clase:
+// `izq` abombada hacia la izquierda; la derecha, su reflejo.
+const curva = izq => `<span class="flecha"><svg viewBox="0 0 20 40" aria-hidden="true"><g${izq ? "" : ' transform="matrix(-1 0 0 1 20 0)"'} fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3 Q2 20 14 36"/><path d="M13.2 29 L14 36 L7.6 33.3"/></g></svg></span>`;
+
+// Siete columnas: operación | flecha | izquierda | = | derecha | flecha | operación.
 function vertical(l) {
   const lados = e => e.split("=").map(x => formula(x.trim()));
-  const fila = e => { const [a, b] = lados(e); return `<span></span><span class="izq">${a}</span><span class="igual">=</span><span>${b}</span><span></span>`; };
+  const vacias = n => "<span></span>".repeat(n);
+  const fila = e => { const [a, b] = lados(e); return `${vacias(2)}<span class="izq">${a}</span><span class="igual">=</span><span>${b}</span>${vacias(2)}`; };
   let html = fila(l[0]);
   for (let k = 1; k < l.length; k += 2) {
     const op = l[k] ? formula(l[k]) : "";
-    html += l[k] ? `<span class="op">${op}${curva(true)}</span><span></span><span></span><span></span><span class="op">${curva(false)}${op}</span>` : `<span class="op-vacia"></span><span></span><span></span><span></span><span></span>`;
+    html += l[k] ? `<span class="op i">${op}</span>${curva(true)}${vacias(3)}${curva(false)}<span class="op d">${op}</span>` : vacias(7);
     html += fila(l[k + 1]);
   }
   return `<div class="vertical">${html}</div>`;
