@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cuadernillo de repaso</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family=figtree:400,600,800&display=swap">
+<link rel="stylesheet" href="../estilo.css">
+<link rel="stylesheet" href="cuadernillo.css">
+<script defer src="../js/comun.js"></script>
+<script defer src="datos.js"></script>
+<script defer src="cuadernillo.js"></script>
+</head>
+<body>
+<header class="barra">
+  <div class="wrap">
+    <a class="marca" href="#">Cuadernillo de repaso</a>
+  </div>
+</header>
+<main class="wrap cuadernillo" id="vista"></main>
+<dialog class="ventana" id="ventana" aria-labelledby="ventana-titulo">
+  <div class="ventana-barra">
+    <h2 id="ventana-titulo"></h2>
+    <button type="button" id="ventana-cerrar" aria-label="Cerrar" title="Cerrar"></button>
+  </div>
+  <iframe id="ventana-marco" title=""></iframe>
+</dialog>
+</body>
+</html>

@@ -317,7 +317,7 @@ const TEMAS = {
       },
       {
        "letra": "D",
-       "titulo": "Consumo y ahorro energético"
+       "titulo": "Reparar, reutilizar y ahorrar"
       },
       {
        "letra": "E",

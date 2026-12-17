@@ -32,8 +32,7 @@
     return { ...E, q, p: E.z, n: E.a - E.z, e: E.z - q };
   }
 
-  // Carga escrita: «+», «2+», «3−» (como en la notación); con signo delante, «+2», «−3».
-  const textoCarga = q => q === 0 ? "" : `${Math.abs(q) > 1 ? Math.abs(q) : ""}${q > 0 ? "+" : "−"}`;
+  // Carga con signo delante, «+2», «−3» (textoCarga, «2+», en js/comun.js).
   const cargaConSigno = q => q === 0 ? "0" : `${q > 0 ? "+" : "−"}${Math.abs(q)}`;
   // Lee «0», «+», «-», «2+», «+2», «2-», «−2», «2» (sin signo, positiva). null si no se entiende.
   function leerCarga(t) {
@@ -45,8 +44,6 @@
     return (m[1] === "-" || m[3] === "-" ? -1 : 1) * n;
   }
 
-  // Notación ᴬ_Z X^q en HTML.
-  const notacion = x => `<span class="nota-quim"><span class="nq-a">${x.p + x.n}</span><span class="nq-z">${x.p}</span><span class="nq-x">${x.sim}</span><span class="nq-q">${textoCarga(x.q)}</span></span>`;
   // Las cuatro casillas del símbolo completo, cada una en su sitio.
   const NOTACION_IN = `<span class="nota-quim entrada" role="group" aria-label="Símbolo completo">
       <input class="casilla nq-a" id="f-sa" inputmode="numeric" autocomplete="off" aria-label="Número másico (arriba a la izquierda)">
@@ -80,59 +77,7 @@
   });
 
   // ---------------------------------------------------------- el diagrama
-  // Núcleo: los n puntos de una red hexagonal más cercanos a un centro (se
-  // prueban tres centros y se queda el grupo más redondo), como en la ficha.
-  function nucleo(n, d) {
-    const h = Math.sqrt(3) / 2, m = Math.ceil(Math.sqrt(n)) + 2, red = [];
-    for (let i = -m; i <= m; i++) for (let j = -m; j <= m; j++) red.push([i + j / 2, j * h]);
-    let mejor = null;
-    for (const [cx, cy] of [[0, 0], [.5, 0], [.5, h / 3]]) {
-      const orden = red.map(([x, y]) => [Math.round(((x - cx) ** 2 + (y - cy) ** 2) * 1e6), Math.atan2(x - cx, y - cy), x, y])
-        .sort((p, q) => p[0] - q[0] || p[1] - q[1]).slice(0, n);
-      const sx = orden.reduce((s, p) => s + p[2], 0) / n, sy = orden.reduce((s, p) => s + p[3], 0) / n;
-      const pts = orden.map(p => [p[2] - sx, p[3] - sy]), r2 = pts.map(([x, y]) => x * x + y * y);
-      const nota = [Math.round(Math.max(...r2) * 1e6), r2.reduce((s, x) => s + x, 0)];
-      if (!mejor || nota[0] < mejor[0][0] || (nota[0] === mejor[0][0] && nota[1] < mejor[0][1])) mejor = [nota, pts];
-    }
-    return mejor[1].map(([x, y]) => [x * d * .96, y * d * .96])
-      .sort((p, q) => Math.round((p[0] ** 2 + p[1] ** 2) * 1e4) - Math.round((q[0] ** 2 + q[1] ** 2) * 1e4) || Math.atan2(p[0], p[1]) - Math.atan2(q[0], q[1]));
-  }
-  // Protones (true) y neutrones (false) mezclados: cada partícula toma el tipo
-  // que menos se repite entre sus vecinas ya puestas (a igualdad, el que más queda).
-  function tipos(pts, z, d) {
-    const t = [], quedan = [z, pts.length - z];
-    pts.forEach(([x, y], k) => {
-      const vecinas = t.filter((_, j) => Math.hypot(pts[j][0] - x, pts[j][1] - y) < 1.2 * d);
-      const ip = vecinas.filter(v => v).length, in_ = vecinas.length - ip;
-      const p = quedan[1] === 0 ? true : quedan[0] === 0 ? false : ip !== in_ ? ip < in_ : quedan[0] / z >= quedan[1] / (pts.length - z);
-      t.push(p); quedan[p ? 0 : 1]--;
-    });
-    return t;
-  }
-  const capas = e => [2, 8, 8, 2].reduce((c, cap) => { const k = Math.min(e - c.reduce((s, x) => s + x, 0), cap); return k > 0 ? [...c, k] : c; }, []);
-
-  function atomoSVG(x) {
-    const rp = .34, pts = nucleo(x.p + x.n, 2 * rp), tp = tipos(pts, x.p, 2 * rp);
-    const rn = Math.max(...pts.map(([a, b]) => Math.hypot(a, b))) + rp, r1 = Math.max(rn + 1.2, 2.3), dr = 1, re = .25;
-    const reparto = capas(x.e), R = r1 + (reparto.length - 1) * dr + .6, k = 30, P = v => (v * k).toFixed(1);
-    // «+» y «−» como trazos (no texto): quedan centrados con cualquier fuente.
-    const signo = (cx, cy, l, mas) => `<path class="signo" d="M${P(cx - l)},${P(cy)} H${P(cx + l)}${mas ? ` M${P(cx)},${P(cy - l)} V${P(cy + l)}` : ""}"/>`;
-    // Ancho fijo por unidad: un átomo pequeño se ve pequeño (en el móvil, como mucho, todo el ancho).
-    let s = `<svg class="atomo-svg" width="${P(2 * R * 1.3)}" viewBox="${P(-R)} ${P(-R)} ${P(2 * R)} ${P(2 * R)}" role="img" aria-label="Diagrama de un átomo">`;
-    reparto.forEach((_, i) => { s += `<circle class="capa" cx="0" cy="0" r="${P(r1 + i * dr)}"/>`; });
-    pts.forEach(([a, b], i) => {
-      s += `<circle class="${tp[i] ? "proton" : "neutron"}" cx="${P(a)}" cy="${P(-b)}" r="${P(rp)}"/>`;
-      if (tp[i]) s += signo(a, -b, rp * .55, true);
-    });
-    reparto.forEach((n, i) => {
-      for (let j = 0; j < n; j++) {
-        const t = (90 + 23 * i) * Math.PI / 180 + j * 2 * Math.PI / n, cx = (r1 + i * dr) * Math.cos(t), cy = -(r1 + i * dr) * Math.sin(t);
-        s += `<circle class="electron" cx="${P(cx)}" cy="${P(cy)}" r="${P(re)}"/>` + signo(cx, cy, re * .55, false);
-      }
-    });
-    return s + `</svg>`;
-  }
-  const LEYENDA = `<div class="leyenda leyenda-atomo"><span><i class="proton"></i>protón (+)</span><span><i class="neutron"></i>neutrón (sin carga)</span><span><i class="electron"></i>electrón (−)</span></div>`;
+  // El diagrama (atomoSVG, LEYENDA_ATOMO), notacion y textoCarga, en js/comun.js (los comparte el cuadernillo).
   const tipoParticula = x => x.q === 0 ? `átomo de ${x.nombre}` : `ion ${x.q > 0 ? "positivo (catión)" : "negativo (anión)"} de ${x.nombre}`;
   const ganaPierde = x => x.q === 0 ? "átomo neutro: tantos electrones como protones" : x.q > 0
     ? `ha perdido ${x.q} electr${x.q > 1 ? "ones" : "ón"}: carga ${textoCarga(x.q)}` : `ha ganado ${-x.q} electr${x.q < -1 ? "ones" : "ón"}: carga ${textoCarga(x.q)}`;
@@ -152,7 +97,7 @@
         const x = particulaAzar(), A = x.p + x.n;
         return {
           html: `Mira el diagrama. ¿Cuántas partículas de cada tipo tiene? ¿Cuánto valen Z, A y la carga? Escribe su símbolo completo, como ${notacion({ p: 11, n: 12, sim: "Na", q: 1 })}.`,
-          dibujo: r => atomoSVG(x) + LEYENDA + (r ? `<p class="pie-atomo">${notacion(x)} · ${tipoParticula(x)}</p>` : ""),
+          dibujo: r => atomoSVG(x) + LEYENDA_ATOMO + (r ? `<p class="pie-atomo">${notacion(x)} · ${tipoParticula(x)}</p>` : ""),
           trabajo: `<div class="campos">${campo("p", "Protones")}${campo("n", "Neutrones")}${campo("e", "Electrones")}</div>
                     <div class="campos" style="margin-top: 1rem">${campo("z", "Z")}${campo("a", "A")}${campo("q", "Carga", "text")}</div>
                     <div class="linea-op" style="margin-top: 1.4rem"><span class="op">Símbolo completo:</span>${NOTACION_IN}</div>`,
@@ -215,7 +160,7 @@
           },
           operaciones: `<p>Protones = Z = <b>${x.p}</b></p><p>Neutrones = A − Z = ${A} − ${x.p} = <b>${x.n}</b></p>
             <p>Electrones: ${x.q ? `${x.p} ${x.q > 0 ? "−" : "+"} ${Math.abs(x.q)} = <b>${x.e}</b> (${ganaPierde(x)})` : `<b>${x.e}</b>, tantos como protones (átomo neutro)`}</p>
-            <div class="dibujo">${atomoSVG(x)}${LEYENDA}<p class="pie-atomo">${notacion(x)} · ${tipoParticula(x)}</p></div>`,
+            <div class="dibujo">${atomoSVG(x)}${LEYENDA_ATOMO}<p class="pie-atomo">${notacion(x)} · ${tipoParticula(x)}</p></div>`,
         };
       },
     },

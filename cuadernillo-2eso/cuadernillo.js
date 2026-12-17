@@ -97,7 +97,12 @@ function vertical(l) {
 }
 
 const paso = p => typeof p === "string" ? `<p>${md(p)}</p>` : vertical(p.vertical);
-const dibujo = b => b ? `<div class="balanza">${balanzaSVG({ a: b[0], b: b[1], c: b[2], d: b[3] })}</div>` : "";
+// El dibujo de un ejemplo o de un cálculo: la balanza (cajas, pesas, cajas,
+// pesas), el diagrama de un átomo o su símbolo completo (z, a, carga, sim).
+const particula = ({ z, a, carga, sim }) => ({ p: z, n: a - z, e: z - carga, q: carga, sim });
+const dibujo = x => x.balanza ? `<div class="balanza">${balanzaSVG({ a: x.balanza[0], b: x.balanza[1], c: x.balanza[2], d: x.balanza[3] })}</div>`
+  : x.atomo ? `<div class="atomo">${atomoSVG(particula(x.atomo))}${LEYENDA_ATOMO}</div>`
+  : x.simbolo ? `<p class="simbolo">${notacion(particula(x.simbolo))}</p>` : "";
 
 // ------------------------------------------------------------ herramientas
 // Botón que abre la herramienta paso a paso con este mismo ejercicio.
@@ -152,7 +157,7 @@ function aprende(t) {
   const estado = { idea: 0, ejemplo: 0, paso: 1 };
   vista().innerHTML = cabeceraTema(t, "aprende") + `<div id="teoria" class="teoria"></div><div class="acciones" id="seguir"></div>`;
   const teoria = $("#teoria");
-  const ejemploHTML = (e, k) => `<div class="ejemplo" id="ej-${k}"><p class="enunciado-ej">${md(e.enunciado)}</p>${dibujo(e.balanza)}<div class="pasos"></div><div class="ver-fila"></div></div>`;
+  const ejemploHTML = (e, k) => `<div class="ejemplo" id="ej-${k}"><p class="enunciado-ej">${md(e.enunciado)}</p>${dibujo(e)}<div class="pasos"></div><div class="ver-fila"></div></div>`;
   function nuevaIdea() {
     const idea = t.teoria[estado.idea];
     teoria.insertAdjacentHTML("beforeend", `<section class="idea"><p class="texto-idea">${md(idea.idea)}</p></section>`);
@@ -205,7 +210,7 @@ function soluciones(t, enfoque) {
     return `<div class="botones"><button type="button" class="mostrar" aria-expanded="false" aria-controls="${id}">Ver solución</button>${enlaceVer(x.ver, enunciado)}</div>
       <div class="solucion" id="${id}" hidden><p class="resultado">${md(x.solucion)}</p>${(x.pasos || []).map(paso).join("")}</div>`;
   };
-  const item = (it, marca, contexto) => `<div class="item">${marca ? `<span class="marca">${marca}</span>` : ""}<div class="cuerpo">${it.q ? `<p class="q">${md(it.q)}</p>` : ""}${dibujo(it.balanza)}${desplegable(it, it.q || contexto)}</div></div>`;
+  const item = (it, marca, contexto) => `<div class="item">${marca ? `<span class="marca">${marca}</span>` : ""}<div class="cuerpo">${it.q ? `<p class="q">${md(it.q)}</p>` : ""}${dibujo(it)}${desplegable(it, it.q || contexto)}</div></div>`;
   const ejercicios = t.ejercicios.map((e, i) => {
     const soloItems = e.apartados.length === 1 && e.apartados[0].pide === "";
     const apartados = soloItems

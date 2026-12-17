@@ -48,6 +48,9 @@ sup { font-size: .72em; vertical-align: super; line-height: 0; }
 
 .balanza { max-width: 420px; margin: .4rem auto .8rem; }
 .balanza svg { display: block; width: 100%; height: auto; }
+.atomo { margin: .4rem auto .8rem; text-align: center; }
+.atomo svg { display: block; max-width: 100%; height: auto; }
+.simbolo { font-size: 1.5rem; text-align: center; margin: .3rem 0 .6rem; }
 
 /* Soluciones */
 .ejercicio { background: var(--surface); border-radius: 16px; padding: 1rem 1.2rem 1.2rem; margin-bottom: 1.2rem; scroll-margin-top: 1rem; }
